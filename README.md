@@ -1,28 +1,25 @@
-## Spring Boot
-This is a simple Spring Boot project. This application serves as a basic template for a Spring Boot based application.
-This project is bootstrapped with [Spring Initializr](https://start.spring.io/).
+# Spring Boot HTTP demo
 
-## How to run
+A Java 21 Spring Boot app with a static homepage and a JSON greeting endpoint. No database is required.
 
-1. Run the application by running the following command in the terminal:
-   ```sh
-   mvn spring-boot:run
-   ```   
+## Run locally
 
-2. Refresh the URL in a simple browser to see the output. You can also click the run button above the Main program to run the application instead the above command.
+Install JDK 21. The Maven Wrapper downloads the pinned Maven distribution on first use.
 
+```bash
+./mvnw spring-boot:run
+```
 
-![](https://static.onecompiler.com/images/posts/3zzkbysj7/run-spring-boot.png)
+On Windows, use `mvnw.cmd spring-boot:run`. Open [the homepage](http://localhost:8080/) or request the greeting directly:
 
-> If you do not see the Run button, Please wait for a minute for the project to load and open as a Java Project.
+```bash
+curl http://localhost:8080/api/hello
+```
 
-<!-- 1. Before running the application, make sure all dependencies are installed. To install dependencies, run following command in terminal:
-   ```sh
-   ./gradlew build -x test
-   ```
+## Run tests
 
-2. To run the application, run following command in terminal:
-   ```sh
-   ./gradlew bootRun
-   ```   
-3. Refresh the URL in simple browser to see the output.    -->
+```bash
+./mvnw test
+```
+
+On Windows, use `mvnw.cmd test`. Tests cover the homepage and the greeting response.
